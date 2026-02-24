@@ -3,6 +3,8 @@ import 'package:safarni/features/home/data/datasources/available%20tours/availab
 import 'package:safarni/features/home/data/datasources/favorite_local_data_source.dart';
 import 'package:safarni/features/home/data/models/available_tours_model.dart';
 
+import '../../../../../core/helpers/dummy_data.dart';
+
 class AvailableToursRemoteDataSourceImpl
     extends AvailableToursRemoteDataSource {
   final Dio dio;
@@ -15,6 +17,7 @@ class AvailableToursRemoteDataSourceImpl
 
   @override
   Future<List<TourModel>> fetchAvailableTours() async {
+    return toursDummyData;
     try {
       Response response = await dio.get(
         'http://round5-safarnia.huma-volve.com/api/available-tours',

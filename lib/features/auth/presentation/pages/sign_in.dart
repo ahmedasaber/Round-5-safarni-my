@@ -56,84 +56,86 @@ class _SignInPageState extends State<SignInPage> {
             }
           },
           builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: height * 0.08),
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: height * 0.08),
 
-                // Logo
-                Center(
-                  child: Image.asset(
-                    "assets/images/llll.png",
-                    height: height * 0.12,
-                  ),
-                ),
-                SizedBox(height: height * 0.02),
-
-                Center(
-                  child: Text(
-                    "Welcome Again",
-                    style: TextStyle(
-                      fontSize: width * 0.07,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
+                  // Logo
+                  Center(
+                    child: Image.asset(
+                      "assets/images/llll.png",
+                      height: height * 0.12,
                     ),
                   ),
-                ),
-                SizedBox(height: height * 0.05),
+                  SizedBox(height: height * 0.02),
 
-                CustomTextField(hint: "Email", controller: emailController),
-                SizedBox(height: height * 0.02),
-                CustomTextField(
-                  hint: "Password",
-                  controller: passwordController,
-                  obscureText: true,
-                ),
-
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        ForgetPasswordPage.routeName,
-                      );
-                    },
-                    child: const Text("Forgot Password?"),
+                  Center(
+                    child: Text(
+                      "Welcome Again",
+                      style: TextStyle(
+                        fontSize: width * 0.07,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ),
                   ),
-                ),
+                  SizedBox(height: height * 0.05),
 
-                CustomButton(
-                  text: state is AuthLoading ? "Loading..." : "Sign In",
-                  onPressed: () {
-                    final email = emailController.text.trim();
-                    final password = passwordController.text.trim();
-
-                    if (email.isEmpty || password.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Please enter email and password"),
-                        ),
-                      );
-                      return;
-                    }
-                    context.read<AuthCubit>().login(email, password);
-                  },
-                ),
-
-                SizedBox(height: height * 0.03),
-                SocialAuthButtons(),
-                const Spacer(),
-                Center(
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, SignUpPage.routeName);
-                    },
-                    child: const Text("DON'T HAVE AN ACCOUNT? SIGN UP"),
+                  CustomTextField(hint: "Email", controller: emailController),
+                  SizedBox(height: height * 0.02),
+                  CustomTextField(
+                    hint: "Password",
+                    controller: passwordController,
+                    obscureText: true,
                   ),
-                ),
-                SizedBox(height: height * 0.03),
-              ],
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          ForgetPasswordPage.routeName,
+                        );
+                      },
+                      child: const Text("Forgot Password?"),
+                    ),
+                  ),
+
+                  CustomButton(
+                    text: state is AuthLoading ? "Loading..." : "Sign In",
+                    onPressed: () {
+                      final email = emailController.text.trim();
+                      final password = passwordController.text.trim();
+
+                      if (email.isEmpty || password.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please enter email and password"),
+                          ),
+                        );
+                        return;
+                      }
+                      context.read<AuthCubit>().login(email, password);
+                    },
+                  ),
+
+                  SizedBox(height: height * 0.03),
+                  SocialAuthButtons(),
+                  SizedBox(height: height * 0.02),
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, SignUpPage.routeName);
+                      },
+                      child: const Text("DON'T HAVE AN ACCOUNT? SIGN UP"),
+                    ),
+                  ),
+                  SizedBox(height: height * 0.03),
+                ],
+              ),
             );
           },
         ),

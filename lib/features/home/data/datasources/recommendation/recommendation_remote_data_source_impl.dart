@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:safarni/features/home/data/datasources/recommendation/recommendation_remote_data_source.dart';
 import 'package:safarni/features/home/data/models/available_tours_model.dart';
 
+import '../../../../../core/helpers/dummy_data.dart';
+
 class RecommendationRemoteDataSourceImpl extends RecommendationRemoteDataSource {
   final Dio dio;
 
@@ -9,6 +11,7 @@ class RecommendationRemoteDataSourceImpl extends RecommendationRemoteDataSource 
 
   @override
   Future<List<TourModel>> fetchRecommended() async {
+    return toursDummyData.where((t) => t.isRecommended).toList();
     try {
       Response response = await dio.get('http://round5-safarnia.huma-volve.com/api/recommendedtour');
       if (response.statusCode == 200) {

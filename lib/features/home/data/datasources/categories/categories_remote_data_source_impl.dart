@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:safarni/core/helpers/dummy_data.dart';
 import 'package:safarni/features/home/data/datasources/categories/categories_remote_data_source.dart';
 import 'package:safarni/features/home/data/models/category_model.dart';
 
@@ -9,6 +10,7 @@ class CategoriesRemoteDataSourceImpl implements CategoriesRemoteDataSource {
 
   @override
   Future<List<CategoryModel>> fetchCategories() async {
+    return categoriesDummyData;
     try {
       Response response = await dio.get(
         'http://round5-safarnia.huma-volve.com/api/allcategory',

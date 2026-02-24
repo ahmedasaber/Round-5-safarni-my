@@ -23,11 +23,19 @@ class _BuildTopSectionState extends State<BuildTopSection> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Image.asset(
-          AppAssets.destinationImageSlider1, // Replace with your image path
+        Image.network(
+          widget.tour.image, // Replace with your image path
           fit: BoxFit.cover,
           height: 350,
           width: double.infinity,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              color: Colors.grey[300],
+              height: 350,
+              width: double.infinity,
+              child: Icon(Icons.image, size: 50, color: Colors.grey[600]),
+            );
+          },
         ),
 
         //back button

@@ -127,9 +127,9 @@ Route<dynamic> onGenerateRoute(RouteSettings settings){
     case MyBookingScreen.routeName:
       return MaterialPageRoute(builder: (_) => const MyBookingScreen());
     case DestinationView.routeName:
-      final args = settings.arguments as DestinationView;
+      final args = settings.arguments as TourModel;
       return MaterialPageRoute(
-        builder: (_) => DestinationView(destinationId: args.destinationId, tourModel: args.tourModel,),
+        builder: (_) => DestinationView(tourModel: args,),
       );
     case PaymentMethodView.routeName:
       return MaterialPageRoute(builder: (_) => const PaymentMethodView());

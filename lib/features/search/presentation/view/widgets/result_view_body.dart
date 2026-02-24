@@ -45,7 +45,8 @@ class _ResultViewBodyState extends State<ResultViewBody> {
       maxPrice: widget.maxPrice,
       minPrice: widget.minPrice,
       minRate: widget.minRate,
-      sortedBy: widget.sortedBy.split(' ').first,
+      sortedBy: widget.sortedBy,
+      //sortedBy: widget.sortedBy.split(' ').first,
     );
     super.initState();
   }
@@ -80,7 +81,7 @@ class _ResultViewBodyState extends State<ResultViewBody> {
         builder: (context, state) {
           switch (state) {
             case SearchSuccess():
-              final List tourList = widget.sortedBy == 'price low' ? state.toursEntity.reversed.toList() : state.toursEntity;
+              final List tourList = state.toursEntity;
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Column(

@@ -25,19 +25,18 @@ class CardRecommendationItem extends StatelessWidget {
                 padding: EdgeInsets.only(left: 8, right: 8, bottom: 8),
                 child: ClipRRect(
                   borderRadius: BorderRadius.all(Radius.circular(8)),
-                  child: Image.network(
-                    image,
-                    fit: BoxFit.cover,
-                    height: 199,
-                    width: double.infinity,
-                    errorBuilder: (context, error, stackTrace){
-                      return Image.asset(
-                        'assets/images/placeholder.png',
-                        fit: BoxFit.cover,
-                        height: 199,
-                        width: double.infinity,
-                      );
-                    },
+                  child: AspectRatio(
+                    aspectRatio: 4 / 3,
+                    child: Image.network(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) {
+                        return Image.asset(
+                          'assets/images/placeholder.png',
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

@@ -13,7 +13,7 @@ class ListOfRecommendations extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 280,
+      height: MediaQuery.of(context).size.width * 0.65,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -27,7 +27,7 @@ class ListOfRecommendations extends StatelessWidget {
               location: recommendedList[i].location,
             ),
             onTap: (){
-              context.pushNamed(DestinationView.routeName, arguments: DestinationView(tourModel: TourModel.fromEntity(recommendedList[i])));
+              context.pushNamed(DestinationView.routeName, arguments: recommendedList[i]);
             },
           );
         },

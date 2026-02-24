@@ -11,7 +11,7 @@ class CustomCategoryItem extends StatelessWidget {
     return Column(
       children: [
         ClipOval(
-          child: Image.network(
+          child: Image.asset(
             categoryImage,
             width: 70,
             height: 70,

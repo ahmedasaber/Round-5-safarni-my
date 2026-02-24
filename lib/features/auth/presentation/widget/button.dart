@@ -42,11 +42,13 @@ class CustomButton extends StatelessWidget {
               prefixIcon!,
               const SizedBox(width: 8),
             ],
-            Text(
-              text,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+            Flexible(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

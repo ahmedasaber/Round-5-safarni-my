@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safarni/features/home/presentation/views/pages/home_view.dart';
 import '../widget/button.dart';
 import '../widget/custom_text_field.dart';
 import 'sign_in.dart';
@@ -118,14 +119,14 @@ class _SignUpPageState extends State<SignUpPage> {
                       children: [
                         Image.asset("assets/images/check-circle.png", height: 20, width: 20),
                         const SizedBox(width: 5),
-                        const Text("Must be at least 8 characters"),
+                        Expanded(child: const Text("Must be at least 8 characters")),
                       ],
                     ),
                     Row(
                       children: [
                         Image.asset("assets/images/check-circle.png", height: 20, width: 20),
                         const SizedBox(width: 5),
-                        const Text("Must contain one special character"),
+                        Expanded(child: const Text("Must contain one special character")),
                       ],
                     ),
 
@@ -134,6 +135,13 @@ class _SignUpPageState extends State<SignUpPage> {
                     CustomButton(
                       text: state is AuthLoading ? "Loading..." : "Sign Up",
                       onPressed: () {
+                        // ✅ Navigate to HomeView
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          HomeView.routeName,
+                              (route) => false,
+                        );
+
                         final name = nameController.text.trim();
                         final email = emailController.text.trim();
                         final password = passwordController.text.trim();
