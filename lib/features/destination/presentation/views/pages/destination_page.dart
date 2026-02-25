@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:safarni/features/home/data/models/available_tours_model.dart';
+import 'package:safarni/features/internal_tour/presentation/views/widgets/booking_nav_bar.dart';
 import '../../../data/datasource/destination_remote_data_source.dart';
 import '../../../data/models/destination_model.dart';
 import '../widgets/best_time_to_visit.dart';
@@ -50,6 +51,7 @@ class DestinationView extends StatelessWidget {
           //return const SizedBox();
         //},
       ),
+      bottomNavigationBar: BookingNavBar(price: tourModel.price.toString(),),
     );
   }
 

@@ -29,7 +29,8 @@ class TourCubit extends Cubit<TourState> {
     } else {
       _filteredTours = _allTours
           .where(
-            (tour) => tour.title!.toLowerCase().contains(query.toLowerCase()),
+            (tour) => tour.title!.toLowerCase().contains(query.toLowerCase()) ||
+                tour.location!.toLowerCase().contains(query.toLowerCase()),
           )
           .toList();
     }

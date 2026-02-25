@@ -1,4 +1,5 @@
 import 'package:safarni/features/home/domain/entities/available_tours_entity.dart';
+import 'package:safarni/features/internal_tour/data/models/tours.dart';
 
 class TourModel extends ToursEntity {
    TourModel({
@@ -46,6 +47,22 @@ class TourModel extends ToursEntity {
       isFav: entity.isFav,
     );
   }
+
+   factory TourModel.fromTour(Tour entity) {
+     return TourModel(
+       id: entity.id!,
+       categoryId: entity.categoryId!,
+       title: entity.title!,
+       location: entity.location!,
+       description: entity.description!,
+       price: double.parse(entity.price!),
+       image: entity.image!,
+       views: entity.views!,
+       isRecommended: entity.isRecommended!,
+       rating: entity.rating!,
+       isFav: false,
+     );
+   }
 
   Map<String, dynamic> toJson() {
     return {

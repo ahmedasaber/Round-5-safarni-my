@@ -5,13 +5,14 @@ import 'package:safarni/core/widgets/custom_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BookingNavBar extends StatelessWidget {
-  const BookingNavBar({super.key});
+  const BookingNavBar({super.key, required this.price});
 
+  final String price;
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 160.h,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      height: 85.h,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(18.r),
@@ -34,7 +35,7 @@ class BookingNavBar extends StatelessWidget {
                     style: TextStyles.font16BlackRegular,
                   ),
                   TextSpan(
-                    text: "\$150.00",
+                    text: "\$$price",
                     style: TextStyles.font17BlueSemiBold,
                   ),
                   TextSpan(

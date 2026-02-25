@@ -66,7 +66,7 @@ class DestinationPage extends StatelessWidget {
           Reviews(),
         ],
       ),
-      bottomNavigationBar: BookingNavBar(),
+      bottomNavigationBar: BookingNavBar(price: '150',),
     );
   }
 }

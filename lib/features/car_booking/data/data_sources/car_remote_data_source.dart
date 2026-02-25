@@ -1,3 +1,5 @@
+import 'package:safarni/core/helpers/dummy_data.dart';
+
 import '../models/car.dart';
 import 'package:dio/dio.dart';
 
@@ -15,6 +17,7 @@ class CarRemoteDataSourceImpl implements CarRemoteDataSource {
 
   @override
   Future<List<Car>> getCars() async {
+    return dummyCars;
     final response = await dio.get("$baseUrl/cars");
     return (response.data as List).map((e) => Car.fromJson(e)).toList();
   }

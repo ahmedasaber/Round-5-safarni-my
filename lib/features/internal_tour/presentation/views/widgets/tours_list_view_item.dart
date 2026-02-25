@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:safarni/core/utils/routes.dart';
 import 'package:safarni/core/utils/app_styles.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:safarni/features/destination/presentation/views/pages/destination_page.dart';
+import 'package:safarni/features/home/data/models/available_tours_model.dart';
 import 'package:safarni/features/internal_tour/data/models/tours.dart';
 
 class ToursListViewItem extends StatelessWidget {
@@ -14,7 +16,8 @@ class ToursListViewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, Routes.destinationPage, arguments: tour);
+        //Navigator.pushNamed(context, Routes.destinationPage, arguments: tour);
+        Navigator.pushNamed(context, DestinationView.routeName, arguments: TourModel.fromTour(tour));
       },
       child: Card(
         color: Colors.white,

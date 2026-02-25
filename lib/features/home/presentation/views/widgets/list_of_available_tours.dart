@@ -21,7 +21,7 @@ class ListOfAvailableTours extends StatelessWidget {
           onTap: () {
             context.pushNamed(
               DestinationView.routeName,
-              arguments: DestinationView(tourModel: TourModel.fromEntity(toursList[i])),
+              arguments: toursList[i],
             );
           },
           child: AvailableToursCardItem(
